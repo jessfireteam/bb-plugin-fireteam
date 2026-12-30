@@ -35,9 +35,10 @@
     ],
     "screenshots": [
       "./screenshots/01-thread-list.png",
-      "./screenshots/02-new-thread-with.png",
-      "./screenshots/03-specialist-editor.png",
-      "./screenshots/04-hide-titles.png"
+      "./screenshots/02-sessions-by-day.png",
+      "./screenshots/03-new-thread-with.png",
+      "./screenshots/04-specialist-editor.png",
+      "./screenshots/05-hide-titles.png"
     ]
   },
   "dependencies": {
