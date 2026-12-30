@@ -32,6 +32,12 @@
     "secondaryCategories": [
       "agents-and-providers",
       "memory-and-context"
+    ],
+    "screenshots": [
+      "./screenshots/01-thread-list.png",
+      "./screenshots/02-new-thread-with.png",
+      "./screenshots/03-specialist-editor.png",
+      "./screenshots/04-hide-titles.png"
     ]
   },
   "dependencies": {
