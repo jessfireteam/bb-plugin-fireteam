@@ -1,0 +1,128 @@
+.dbf {
+  container-type: inline-size;
+  color: var(--sidebar-foreground);
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-direction: column-reverse;
+}
+.dbf-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.dbf button {
+  cursor: pointer;
+  border-radius: 5px;
+  text-align: left;
+  padding: 5px 7px;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+}
+.dbf button:is(:hover, [aria-expanded="true"]) {
+  background: var(--sidebar-accent);
+}
+.dbf button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.dbf-bar button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 27px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.dbf-agents span:last-child {
+  margin-left: 4px;
+}
+.dbf-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  color: #60a5fa;
+  flex: none;
+}
+.dbf-alert {
+  color: color-mix(in srgb, #f3a735 84%, var(--sidebar-foreground));
+}
+.dbf-ok {
+  color: color-mix(in srgb, #34ae91 80%, var(--sidebar-foreground));
+}
+.dbf-schedule {
+  grid-column: 1/-1;
+}
+.dbf-schedule span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dbf-schedule svg,
+.dbf-jobs svg {
+  flex: none;
+}
+.dbf-schedule b {
+  margin-left: auto;
+  font-weight: 550;
+}
+.dbf-pane {
+  max-height: min(38vh, 325px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-block: 1px solid var(--sidebar-border);
+  padding-block: 4px;
+}
+.dbf-pane :is(button, p, strong, small) {
+  display: block;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.dbf-pane :is(p, strong) {
+  padding: 5px 7px;
+  margin: 0;
+}
+.dbf-pane button {
+  width: 100%;
+}
+.dbf-pane small {
+  font-size: 11px;
+  opacity: 0.83;
+}
+.dbf-pane > small {
+  padding: 0 7px 4px;
+}
+.dbf-pane .dbf-block {
+  display: grid;
+  grid-template-columns: 68px auto;
+}
+.dbf-block[data-next="true"] {
+  font-weight: 600;
+  background: var(--sidebar-accent);
+  border-radius: 5px;
+}
+.dbf-block[data-past="true"] {
+  opacity: 0.68;
+}
+@container (max-width:268px) {
+  .dbf-detail {
+    display: none;
+  }
+  .dbf-bar button {
+    padding-inline: 4px;
+    gap: 4px;
+  }
+}
+@container (max-width:188px) {
+  .dbf-bar {
+    font-size: 11px;
+  }
+  .dbf-dot {
+    display: none;
+  }
+  .dbf-agents span:last-child {
+    margin-left: 1px;
+  }
+}

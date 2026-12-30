@@ -1,0 +1,902 @@
+.fireteam {
+  container-type: inline-size;
+  font-size: 13px;
+  color: var(--sidebar-foreground);
+  padding: 2px 9px 28px;
+  line-height: 1.35;
+}
+.fireteam section {
+  margin: 11px 0;
+}
+.fireteam button,
+.db-row a,
+.db-actions,
+.db-head,
+.db-edit,
+.db-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.fireteam button {
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 4px;
+  justify-content: center;
+}
+.fireteam button:disabled {
+  cursor: default;
+}
+.fireteam button:hover,
+.db-row:hover,
+.db-row[data-current="true"] {
+  background: var(--sidebar-accent);
+}
+.db-head {
+  gap: 1px;
+  margin-bottom: 2px;
+}
+.db-toggle {
+  flex: 1;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  min-height: 27px;
+}
+.db-toggle small {
+  margin-left: auto;
+  font-size: 11px;
+  letter-spacing: 0;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+.db-head.db-folder .db-toggle {
+  text-transform: none;
+  letter-spacing: 0;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+.db-folder > button:not(.db-toggle) {
+  opacity: 0.45;
+}
+.db-folder:hover > button {
+  opacity: 1;
+}
+.db-inside {
+  margin: 0 0 5px 10px;
+  padding-left: 4px;
+  border-left: 1px solid var(--sidebar-border);
+}
+.db-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  position: relative;
+  border-radius: 6px;
+  gap: 0;
+  /* Keep the model under the pointer when the row actions appear. */
+  padding-inline-end: 48px;
+}
+.db-model {
+  position: absolute;
+  inset-inline-end: 6px;
+  top: 7px;
+  max-width: 46px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.db-model[data-family="GPT"] {
+  color: color-mix(in srgb, #34ae91 58%, var(--sidebar-foreground));
+}
+.db-model[data-family="Claude"] {
+  color: color-mix(in srgb, #e57e53 70%, var(--sidebar-foreground));
+}
+.db-model[data-family="Gemini"] {
+  color: color-mix(in srgb, #6494ef 68%, var(--sidebar-foreground));
+}
+.db-row a {
+  flex: 1;
+  padding: 6px;
+  min-height: 30px;
+  text-decoration: none;
+  color: inherit;
+  gap: 8px;
+}
+.db-model-icon {
+  display: none;
+}
+@container (max-width: 300px) {
+  .db-row[data-model-icon="true"] {
+    padding-inline-end: 22px;
+  }
+  .db-row[data-model-icon="true"] .db-model-text {
+    display: none;
+  }
+  .db-model-icon {
+    display: grid;
+    width: 15px;
+    height: 16px;
+    place-items: center;
+  }
+}
+.db-title {
+  min-width: 0;
+  flex: 1;
+  opacity: 0.83;
+}
+.db-row[data-strong="true"] .db-title,
+.db-row[data-current="true"] .db-title {
+  opacity: 1;
+  font-weight: 550;
+}
+.db-row .db-actions {
+  flex: none;
+  display: none;
+  gap: 0;
+  font-size: 10px;
+  padding-right: 3px;
+}
+.db-row[data-menu-open="true"] .db-actions,
+.db-row:has([aria-expanded="true"]) .db-actions,
+.db-row:hover .db-actions,
+.db-row:focus-within .db-actions,
+.db-row[data-compact="true"] .db-actions {
+  display: flex;
+}
+.db-glyph {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  margin-top: 3px;
+  border-radius: 50%;
+  font: 800 10px/12px system-ui;
+}
+.db-glyph[data-kind="Idle"]:before,
+.db-glyph[data-kind="Unread"]:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.4;
+}
+.db-glyph[data-kind="Unread"]:before {
+  background: currentColor;
+  opacity: 1;
+  width: 7px;
+  height: 7px;
+}
+.db-glyph[data-kind="Needs input"] {
+  background: #f5ba43;
+  color: #332608;
+}
+.db-glyph[data-kind="Failed"] {
+  background: #e44250;
+  color: white;
+  font-size: 12px;
+}
+.db-glyph[data-kind="Working"] {
+  border: 2px solid #dba236;
+  border-right-color: transparent;
+  animation: db-turn 0.9s linear infinite;
+}
+.db-glyph[data-kind="Background"] {
+  border: 2px dotted currentColor;
+  opacity: 0.7;
+}
+@keyframes db-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .db-glyph {
+    animation: none !important;
+  }
+}
+.db-wait {
+  background: color-mix(in srgb, #ecad30 8%, transparent);
+  border-radius: 8px;
+  padding: 4px;
+}
+/* Use the space below the model. Keep the target still on hover. */
+.db-wait .db-clear {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 24px;
+  width: 24px;
+  height: 24px;
+  color: var(--muted-foreground);
+}
+.db-wait .db-clear:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: var(--sidebar-foreground);
+}
+@container (max-width: 300px) {
+  .db-row[data-model-icon="true"] .db-clear {
+    inset-inline-end: 1px;
+  }
+}
+.db-why {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: 400;
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.db-search,
+.db-edit {
+  border: 1px solid var(--sidebar-border);
+  padding: 5px 8px;
+  border-radius: 7px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.db-search:focus-within,
+.db-edit:focus-within {
+  border-color: var(--muted-foreground);
+}
+.fireteam input,
+.fireteam select {
+  background: transparent;
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  color: var(--sidebar-foreground);
+}
+.fireteam select option {
+  background: var(--sidebar);
+}
+
+.fireteam .db-launch {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 5px 8px;
+  margin-bottom: 5px;
+}
+.db-shade {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.42);
+  z-index: 90;
+}
+.db-dialog {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(360px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: 91;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 15px 55px #0004;
+  font-size: 13px;
+}
+/* Match BB's dialog layer. The composer mounts its menus later at z-50,
+   so they paint above both the specialist dialog and its backdrop. */
+.db-launch-layer {
+  z-index: 50;
+}
+.db-dialog.db-compose {
+  width: min(760px, 94vw);
+}
+.db-dialog-title,
+.db-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.db-dialog-title {
+  justify-content: space-between;
+  font-weight: 600;
+  padding: 3px 6px 10px;
+}
+.db-choice,
+.db-dialog-title button {
+  border-radius: 7px;
+  padding: 8px;
+  cursor: pointer;
+}
+.db-choice {
+  width: 100%;
+  text-align: left;
+}
+.db-choice small,
+.db-dialog > p {
+  display: block;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  margin-top: 3px;
+}
+.db-dialog > p[role="alert"] {
+  color: var(--destructive);
+}
+.db-choice:hover,
+.db-dialog-title button:hover {
+  background: var(--accent);
+}
+.fireteam .db-launchers,
+.db-manage-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.fireteam .db-launchers {
+  margin-bottom: 5px;
+}
+.fireteam .db-launch {
+  flex: 1;
+  margin: 0;
+  width: auto;
+}
+.fireteam .db-manage,
+.db-visibility {
+  padding: 6px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.db-visibility {
+  font-size: 12px;
+}
+.fireteam .db-manage:hover,
+.db-visibility:hover {
+  color: var(--foreground);
+}
+.db-manage-row .db-choice {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.db-manage-row .db-choice svg {
+  flex-shrink: 0;
+}
+.bot-avatar {
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 52%;
+}
+.bot-work-ring {
+  opacity: 0;
+  stroke-dasharray: 16 10;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bot-state-working {
+  animation: bot-working-bob 1.1s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.bot-state-working .bot-work-ring {
+  opacity: 0.42;
+  animation: bot-working-ring 2.1s linear infinite;
+}
+.bot-state-working .bot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bot-working-scan 1.5s ease-in-out infinite;
+}
+.bot-state-idle .bot-work-ring {
+  display: none;
+}
+.bot-state-idle.bot-motion-calm {
+  animation: bot-idle-look 14s ease-in-out infinite;
+}
+.bot-state-idle.bot-motion-playful {
+  animation: bot-idle-hop 10.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+.bot-state-idle:not(.bot-motion-still) .bot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bot-idle-blink 12.7s ease-in-out infinite;
+}
+.bot-idle-1 {
+  animation-delay: -4.3s !important;
+}
+.bot-idle-1 .bot-eyes {
+  animation-delay: -7.1s !important;
+}
+.bot-idle-2 {
+  animation-delay: -8.6s !important;
+}
+.bot-idle-2 .bot-eyes {
+  animation-delay: -2.4s !important;
+}
+@keyframes bot-working-bob {
+  0%,
+  100% {
+    transform: translateY(1px) rotate(-2deg) scale(0.98, 1.02);
+  }
+  50% {
+    transform: translateY(-1.5px) rotate(2deg) scale(1.03, 0.97);
+  }
+}
+@keyframes bot-working-ring {
+  from {
+    stroke-dashoffset: 0;
+    transform: rotate(0deg);
+  }
+  to {
+    stroke-dashoffset: -52;
+    transform: rotate(360deg);
+  }
+}
+@keyframes bot-working-scan {
+  0%,
+  100% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+@keyframes bot-idle-look {
+  0%,
+  2%,
+  13%,
+  100% {
+    transform: translate(0) rotate(0);
+  }
+  5%,
+  8% {
+    transform: translateX(1px) rotate(3deg);
+  }
+  10% {
+    transform: translateX(-0.5px) rotate(-1deg);
+  }
+}
+@keyframes bot-idle-hop {
+  0%,
+  2%,
+  16%,
+  100% {
+    transform: translateY(0) rotate(0) scale(1);
+  }
+  5% {
+    transform: translateY(-2px) rotate(-4deg) scale(1.03, 0.97);
+  }
+  9% {
+    transform: translateY(0) rotate(3deg) scale(0.97, 1.03);
+  }
+  13% {
+    transform: translateY(-1px) rotate(-1deg) scale(1.01);
+  }
+}
+@keyframes bot-idle-blink {
+  0%,
+  3%,
+  5%,
+  8%,
+  100% {
+    transform: scaleY(1);
+  }
+  4%,
+  7% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes bot-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bot-avatar,
+  .bot-avatar .bot-eyes,
+  .bot-avatar .bot-work-ring,
+  .conversation-status,
+  .bot-other-working-dot {
+    animation: none !important;
+  }
+}
+.db-pages {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 12px 0 5px;
+}
+.db-pages button {
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.db-pages button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.db-pages button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.db-knowledge {
+  width: 100%;
+  height: 48vh;
+  padding: 12px;
+  line-height: 1.6;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+}
+.db-bot-badge {
+  display: flex;
+  flex: none;
+  margin-inline: -3px -2px;
+  align-self: flex-start;
+  margin-top: 1px;
+}
+
+.db-folder-picker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 6px 10px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.db-folder-picker select {
+  flex: 1;
+  min-width: 0;
+  max-width: 240px;
+  padding: 5px 8px;
+  font-size: 13px;
+  color: var(--popover-foreground);
+  background: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.db-folder-picker select:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.db-beside {
+  cursor: pointer;
+}
+.db-beside input {
+  width: 14px;
+  height: 14px;
+  margin: 0 0 0 auto;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.db-beside input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+/* BB only splits on wide layouts, so the choice would do nothing here. */
+@media (max-width: 767px) {
+  .db-beside {
+    display: none;
+  }
+}
+
+.db-toolbar {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.db-toolbar .db-search,
+.db-private {
+  flex: 1;
+  min-width: 0;
+}
+.db-toolbar .db-privacy {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  color: var(--muted-foreground);
+}
+.db-privacy[aria-pressed="true"],
+.db-privacy:hover {
+  color: var(--sidebar-foreground);
+  background: var(--sidebar-accent);
+}
+.db-private {
+  padding-left: 8px;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+/* Top-level groups (FireTeam, Personal) */
+/* The wrapper makes no box, so each header can pin to the top or bottom edge
+   of the whole list and stay reachable past a long history. */
+.db-top {
+  display: contents;
+}
+.db-anchor {
+  height: 0;
+  margin-top: 14px;
+  scroll-margin-top: 4px;
+}
+.db-top > section:first-of-type {
+  margin-top: 6px;
+}
+.db-head.db-group {
+  position: sticky;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  margin: 0 -4px;
+  padding: 1px 2px 1px 4px;
+  border-radius: 7px;
+  background: color-mix(
+    in srgb,
+    var(--sidebar-accent) 62%,
+    var(--sidebar, var(--sidebar-background, Canvas))
+  );
+}
+.db-head.db-group .db-toggle {
+  color: var(--sidebar-foreground);
+  font-weight: 700;
+  min-height: 28px;
+  justify-content: flex-start;
+}
+.db-head.db-group .db-toggle:hover {
+  background: transparent;
+}
+.db-group-wait {
+  flex: none;
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #f5ba43;
+  color: #332608;
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.db-group-pick {
+  display: flex;
+  gap: 2px;
+  margin: 0 6px 10px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.db-group-pick button {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.db-group-pick button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 500;
+}
+.db-group-pick button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.db-manage-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 12px 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  color: var(--muted-foreground);
+}
+.db-manage-group small {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+/* Specialist editor */
+.ft-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(620px, 94vw);
+}
+.ft-editor input:not([type="checkbox"]),
+.ft-editor select,
+.ft-editor textarea {
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 8px;
+  font: inherit;
+}
+.ft-editor input:focus-visible,
+.ft-editor select:focus-visible,
+.ft-editor textarea:focus-visible,
+.ft-editor button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.ft-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 0 6px;
+}
+.ft-avatar {
+  border-radius: 12px;
+  padding: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.ft-avatar:hover,
+.ft-avatar[aria-expanded="true"] {
+  background: var(--accent);
+  border-color: var(--border);
+}
+.ft-fields {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.ft-fields label {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.ft-fields span,
+.ft-doc > span,
+.ft-projects > p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.ft-look {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 10px;
+  margin: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.ft-swatches,
+.ft-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ft-swatches button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+.ft-swatches button[aria-pressed="true"] {
+  border-color: var(--foreground);
+}
+.ft-options button {
+  padding: 3px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: flex;
+}
+.ft-options button:hover {
+  background: var(--accent);
+}
+.ft-options button[aria-pressed="true"] {
+  border-color: var(--foreground);
+}
+.ft-doc {
+  display: grid;
+  gap: 6px;
+  padding: 0 6px;
+}
+.ft-doc small {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+.ft-doc small.ft-over {
+  color: var(--destructive);
+}
+.ft-doc textarea {
+  height: min(36vh, 300px);
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.45;
+}
+.ft-code {
+  font-family: var(--font-mono, ui-monospace, monospace) !important;
+  font-size: 12px !important;
+}
+.ft-projects {
+  display: grid;
+  gap: 4px;
+  padding: 0 6px;
+  min-height: 120px;
+  align-content: start;
+}
+.ft-project {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+}
+.ft-project label,
+.ft-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.ft-check {
+  padding: 0 6px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.ft-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 2px;
+}
+.ft-actions > span {
+  flex: 1;
+}
+.ft-primary,
+.ft-danger {
+  border-radius: 7px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.ft-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.ft-danger {
+  background: var(--destructive);
+  color: var(--destructive-foreground, #fff);
+}
+.ft-primary:disabled,
+.ft-danger:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ft-add {
+  color: var(--muted-foreground);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ft-face-bouncy {
+    animation: ft-bounce 2.4s ease-in-out infinite;
+  }
+}
+@keyframes ft-bounce {
+  50% {
+    transform: translateY(-6%);
+  }
+}
